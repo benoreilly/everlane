@@ -1,0 +1,62 @@
+query CartTransformRunInput {
+  cart {
+    lines {
+      id
+      quantity
+      isFreeGift: attribute(key: "_is_free_gift") {
+        value
+      }
+
+      cost {
+        amountPerQuantity {
+          amount
+          currencyCode
+        }
+        totalAmount {
+          amount
+          currencyCode
+        }
+      }
+
+      merchandise {
+        __typename
+
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+          }
+        }
+      }
+    }
+
+    buyerIdentity {
+      customer {
+        loyaltyTier: metafield(namespace: "loyalty", key: "tier") {
+          value
+        }
+      }
+    }
+  }
+
+  localization {
+    country {
+      isoCode
+    }
+    language {
+      isoCode
+    }
+    market {
+      handle
+    }
+  }
+
+  shop {
+    freeGiftRules: metafield(namespace: "free_gift", key: "rules") {
+      type
+      jsonValue
+    }
+  }
+}
